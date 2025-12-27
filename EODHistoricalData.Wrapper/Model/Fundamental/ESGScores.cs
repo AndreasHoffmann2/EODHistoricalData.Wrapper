@@ -1,4 +1,5 @@
-﻿using EOD.Utils;
+﻿#nullable disable
+using EOD.Utils;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;

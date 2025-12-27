@@ -1,4 +1,5 @@
-﻿namespace EOD.Model
+﻿#nullable disable
+namespace EOD.Model
 {
     /// <summary>
     /// 

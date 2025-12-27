@@ -1,4 +1,5 @@
-﻿using EOD.Model.Fundamental;
+﻿#nullable disable
+using EOD.Model.Fundamental;
 using System;
 using System.Collections.Generic;
 using System.Text;

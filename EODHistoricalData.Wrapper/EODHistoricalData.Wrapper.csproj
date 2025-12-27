@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>netstandard2.0</TargetFramework>
+		<TargetFramework>net6.0</TargetFramework>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<VersionPrefix>1.3.4.5</VersionPrefix>
 		<Company>EODHistoricalData</Company>
@@ -13,6 +13,7 @@
 		<RepositoryUrl>https://github.com/EodHistoricalData/EODHistoricalData.Wrapper</RepositoryUrl>
 		<PackageTags>EOD;EODHistoricalData</PackageTags>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
 	<ItemGroup>

@@ -1,4 +1,5 @@
-﻿namespace EOD.Model.BulkFundamental
+﻿#nullable disable
+namespace EOD.Model.BulkFundamental
 {
     /// <summary>
     /// 

@@ -261,7 +261,7 @@ namespace EOD
         /// <param name="apiKey">your api key</param>
         /// <param name="proxy">proxy settings</param>
         /// <param name="source">app name</param>
-        public API(string apiKey, IWebProxy proxy = null, string source = null)
+        public API(string apiKey, IWebProxy? proxy = null, string? source = null)
         {
             intradayHistoricalDataAPI = new IntradayHistoricalDataAPI(apiKey, proxy, source);
             endOfDayHistoricalDataAPI = new EndOfDayHistoriacalDataAPI(apiKey, proxy, source);
@@ -373,7 +373,7 @@ namespace EOD
         /// <param name="filters">supports several, comma-separated, filters (for example: filter=Financials::Balance_Sheet::yearly or filter=General::Code,General,Earnings)</param>
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
-        public async Task<FundamentalData> GetFundamentalDataAsync(string ticker, string filters = null)
+        public async Task<FundamentalData> GetFundamentalDataAsync(string ticker, string? filters = null)
         {
             CheckTicker(ticker);
 
@@ -390,7 +390,7 @@ namespace EOD
         /// in this case, the exchange code will be ignored</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
-        public async Task<Dictionary<string, BulkFundamentalData>> GetBulkFundamentalsDataAsync(string ticker, int? offset = null, int? limit = null, string symbols = null)
+        public async Task<Dictionary<string, BulkFundamentalData>> GetBulkFundamentalsDataAsync(string ticker, int? offset = null, int? limit = null, string? symbols = null)
         {
             if (ticker == string.Empty) throw new ArgumentNullException(nameof(ticker));
 
@@ -407,7 +407,7 @@ namespace EOD
         /// in this case, the exchange code will be ignored</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
-        public async Task<List<BulkFundamentalData>> GetBulkFundamentalsExtendedDataAsync(string ticker, int? offset = null, int? limit = null, string symbols = null)
+        public async Task<List<BulkFundamentalData>> GetBulkFundamentalsExtendedDataAsync(string ticker, int? offset = null, int? limit = null, string? symbols = null)
         {
             if (ticker == string.Empty) throw new ArgumentNullException(nameof(ticker));
 
@@ -442,7 +442,6 @@ namespace EOD
         /// </summary>
         /// <param name="ticker">consists of two parts: {SYMBOL_NAME}.{EXCHANGE_ID}, then you can use,
         /// for example, AAPL.MX for Mexican Stock Exchange. Or AAPL.US for NASDAQ.</param>
-        /// <param name="tickers">to get data for multiple tickers at one request</param>
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
         public async Task<LiveStockPrice> GetLiveStockPricesAsync(string ticker)
@@ -566,7 +565,7 @@ namespace EOD
             if (offset < 0 && offset > 1000) throw new ArgumentOutOfRangeException(nameof(offset));
             if (limit < 0 && limit > 1000) throw new ArgumentOutOfRangeException(nameof(offset));
 
-            string comparisonToString;
+            string? comparisonToString;
 
             switch (comparison)
             {
@@ -679,7 +678,7 @@ namespace EOD
         {
             if (code == string.Empty) throw new ArgumentNullException(nameof(code));
 
-            string orderToString= GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             string periodToString;
 
@@ -771,7 +770,7 @@ namespace EOD
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
-        public async Task<List<FinancialNews>> GetFinancialNewsAsync(string s = null, string t = null,
+        public async Task<List<FinancialNews>> GetFinancialNewsAsync(string? s = null, string? t = null,
             DateTime? from = null, DateTime? to = null, int? limit = null, int? offset = null)
         {
             if (!(t != null ^ s != null)) throw new ArgumentException("One of the parameters (s or t) must be set");
@@ -791,23 +790,23 @@ namespace EOD
         /// <param name="offset">OPTIONAL. The offset of the data. Default value: 0</param>
         /// <returns></returns>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
-        public async Task<StockMarkerScreener> GetStockMarketScreenerAsync(List<(Field, Operation, string)> filters = null, List<Signal> signals = null,
+        public async Task<StockMarkerScreener> GetStockMarketScreenerAsync(List<(Field, Operation, string)>? filters = null, List<Signal>? signals = null,
             (Field, Order)? sort = null, int? limit = null, int? offset = null)
         {
             if (offset < 0 && offset > 1000) throw new ArgumentOutOfRangeException(nameof(offset));
             if (limit < 1 && limit > 100) throw new ArgumentOutOfRangeException(nameof(offset));
 
-            string filterstring = null;
+            string? filterstring = null;
             if (filters != null)
             {
                 filterstring = FiltersToString(filters);
             }
-            string signalstring = null;
+            string? signalstring = null;
             if (signals != null)
             {
                 signalstring = SignalsToString(signals);
             }
-            string sortstring = null;
+            string? sortstring = null;
             if (sort != null)
             {
                 sortstring = SortToString(((Field, Order))sort);
@@ -1045,7 +1044,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
             CheckSplitAdjustedOnly(splitAdjustedOnly);
-            string orderToString;
+            string? orderToString;
             switch (order)
             {
                 case Order.Ascending:
@@ -1083,7 +1082,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
             CheckSplitAdjustedOnly(splitAdjustedOnly);
-            string orderToString= GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetEMAAsync(ticker, period, from, to, orderToString, splitAdjustedOnly);
         }
@@ -1109,7 +1108,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
             CheckSplitAdjustedOnly(splitAdjustedOnly);
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetWMAAsync(ticker, period, from, to, orderToString, splitAdjustedOnly);
         }
@@ -1136,7 +1135,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString= GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetSplitAdjustedDataAsync(ticker, period, from, to, orderToString, historicalPeriod);
         }
@@ -1160,7 +1159,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString=GetOrderSwitch(order);
+            string? orderToString =GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetAverageVolumeAsync(ticker, period, from, to, orderToString);
         }
@@ -1184,7 +1183,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString= GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetAverageVolumebyPriceAsync(ticker, period, from, to, orderToString);
         }
@@ -1210,7 +1209,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
             CheckSplitAdjustedOnly(splitAdjustedOnly);
-            string orderToString= GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetVolatilityAsync(ticker, period, from, to, orderToString, splitAdjustedOnly);
         }
@@ -1241,7 +1240,7 @@ namespace EOD
             if (slow_kperiod != null && (slow_kperiod < 2 || slow_kperiod > 100000)) throw new ArgumentOutOfRangeException(nameof(slow_kperiod));
             if (slow_dperiod != null && (slow_dperiod < 2 || slow_dperiod > 100000)) throw new ArgumentOutOfRangeException(nameof(slow_dperiod));
 
-            string orderToString= GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetStochasticAsync(ticker, period, from, to, orderToString, fast_kperiod, slow_kperiod, slow_dperiod);
         }
@@ -1267,7 +1266,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
             CheckSplitAdjustedOnly(splitAdjustedOnly);
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetRelativeStrengthIndexAsync(ticker, period, from, to, orderToString, splitAdjustedOnly);
         }
@@ -1291,7 +1290,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString;
+            string? orderToString;
             switch (order)
             {
                 case Order.Ascending:
@@ -1332,7 +1331,7 @@ namespace EOD
             if (fast_kperiod != null && (fast_kperiod < 2 || fast_kperiod > 100000)) throw new ArgumentOutOfRangeException(nameof(fast_kperiod));
             if (fast_dperiod != null && (fast_dperiod < 2 || fast_dperiod > 100000)) throw new ArgumentOutOfRangeException(nameof(fast_dperiod));
 
-            string orderToString;
+            string? orderToString;
             switch (order)
             {
                 case Order.Ascending:
@@ -1370,7 +1369,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
             CheckSplitAdjustedOnly(splitAdjustedOnly);
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetSlopeAsync(ticker, period, from, to, orderToString, splitAdjustedOnly);
         }
@@ -1394,7 +1393,7 @@ namespace EOD
         {
             CheckTicker(ticker);
             CheckPeriod(period);
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetDirectionalMovementIndexAsync(ticker, period, from, to, orderToString);
         }
@@ -1418,7 +1417,7 @@ namespace EOD
         {
             CheckTicker(ticker);
             CheckPeriod(period);
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetAverageDirectionalMovementIndexAsync(ticker, period, from, to, orderToString);
         }
@@ -1453,7 +1452,7 @@ namespace EOD
             if (slow_period != null && (slow_period < 2 || slow_period > 100000)) throw new ArgumentOutOfRangeException(nameof(slow_period));
             if (signal_period != null && (signal_period < 2 || signal_period > 100000)) throw new ArgumentOutOfRangeException(nameof(period));
 
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetMovingAverageConvergenceAsync(ticker, period, from, to, orderToString, splitAdjustedOnly, fast_period, slow_period, signal_period);
         }
@@ -1478,7 +1477,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString = GetOrderSwitch(order); 
+            string? orderToString = GetOrderSwitch(order); 
 
             return await technicalIndicatorAPI.GetAverageTrueRangeAsync(ticker, period, from, to, orderToString);
         }
@@ -1504,7 +1503,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetCommodityChannelIndexAsync(ticker, period, from, to, orderToString);
         }
@@ -1531,7 +1530,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetParabolicSARAsync(ticker, period, from, to, orderToString, acceleration, maximum);
         }
@@ -1556,7 +1555,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetAmiBrokerDataAsync(ticker, period, from, to, orderToString);
         }
@@ -1576,7 +1575,7 @@ namespace EOD
             CheckTicker(ticker);
             CheckPeriod(period);
 
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetBollingerBandsAsync(ticker, period, from, to, orderToString);
         }
@@ -1591,11 +1590,11 @@ namespace EOD
         /// <param name="parameters"></param>
         /// <returns></returns>
         public async Task<List<TechnicalIndicator>> GetTechnicalIndicatorsAsync(string ticker, DateTime? from = null, DateTime? to = null, Order? order = null,
-            List<IndicatorParameters> parameters = null)
+            List<IndicatorParameters>? parameters = null)
         {
             CheckTicker(ticker);
 
-            string orderToString = GetOrderSwitch(order);
+            string? orderToString = GetOrderSwitch(order);
 
             return await technicalIndicatorAPI.GetTechnicalIndicatorsAsync(ticker, from, to, orderToString, parameters);
         }
@@ -1634,9 +1633,9 @@ namespace EOD
                 throw new ArgumentException("splitAdjustedOnly must be 0 or 1", nameof(splitAdjustedOnly));
         }
 
-        private string GetOrderSwitch(Order? order)
+        private string? GetOrderSwitch(Order? order)
         {
-            string orderToString;
+            string? orderToString;
             switch (order)
             {
                 case Order.Ascending:

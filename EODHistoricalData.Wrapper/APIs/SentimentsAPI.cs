@@ -12,7 +12,7 @@ namespace EOD.APIs
     internal class SentimentsApi : BaseAPI, ISentimentsAPI
     {
         private const string source = @"https://eodhistoricaldata.com/api/sentiments?s={0}";
-        public SentimentsApi(string apiKey, System.Net.IWebProxy proxy, string source) : base(apiKey, proxy, source) { }
+        public SentimentsApi(string apiKey, System.Net.IWebProxy? proxy, string? source) : base(apiKey, proxy, source) { }
         public Task<Dictionary<string, List<SentimentsData>>> GetSentimentsAsync(List<string> symbols, DateTime? from = null, DateTime? to = null, bool? tweets = null)
         {
             string symbolsString = string.Join(",", symbols);

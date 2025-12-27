@@ -1,4 +1,5 @@
-﻿using EOD.Model.EarningTrends;
+﻿#nullable disable
+using EOD.Model.EarningTrends;
 using System;
 using System.Collections.Generic;
 

@@ -1,4 +1,5 @@
-﻿namespace EOD.Model.TechnicalIndicators
+﻿#nullable disable
+namespace EOD.Model.TechnicalIndicators
 {
     /// <summary>
     /// 

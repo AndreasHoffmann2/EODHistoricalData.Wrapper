@@ -11,8 +11,8 @@ namespace EOD.APIs
     {
         private const string source = @"https://eodhistoricaldata.com/api/insider-transactions?";
 
-        public InsiderTransactionsAPI(string apiKey, System.Net.IWebProxy proxy, string source) : base(apiKey, proxy, source) { }
-        public Task<List<InsiderTransaction>> GetInsiderTransactionsAsync(int? limit = null, DateTime? from = null, DateTime? to = null, string ticker = null)
+        public InsiderTransactionsAPI(string apiKey, System.Net.IWebProxy? proxy, string? source) : base(apiKey, proxy, source) { }
+        public Task<List<InsiderTransaction>> GetInsiderTransactionsAsync(int? limit = null, DateTime? from = null, DateTime? to = null, string? ticker = null)
         {
             string uri = source;
             if (limit != null) uri += $"&limit={limit}";

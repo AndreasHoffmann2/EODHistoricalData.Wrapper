@@ -1,4 +1,5 @@
-﻿namespace EOD.Model.Fundamental
+﻿#nullable disable
+namespace EOD.Model.Fundamental
 {
     /// <summary>
     /// AddressData

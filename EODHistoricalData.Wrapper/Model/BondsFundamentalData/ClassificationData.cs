@@ -1,4 +1,5 @@
-﻿namespace EOD.Model.BondsFundamentalData
+﻿#nullable disable
+namespace EOD.Model.BondsFundamentalData
 {
     /// <summary>
     /// 

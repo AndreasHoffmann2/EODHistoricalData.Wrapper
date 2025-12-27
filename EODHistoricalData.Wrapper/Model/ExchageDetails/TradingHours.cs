@@ -1,4 +1,5 @@
-﻿namespace EOD.Model.ExchangeDetails
+﻿#nullable disable
+namespace EOD.Model.ExchangeDetails
 {
     /// <summary>
     /// 

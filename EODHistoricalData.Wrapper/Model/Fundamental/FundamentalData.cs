@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿#nullable disable
+using Newtonsoft.Json;
 using System.Collections.Generic;
 
 namespace EOD.Model.Fundamental

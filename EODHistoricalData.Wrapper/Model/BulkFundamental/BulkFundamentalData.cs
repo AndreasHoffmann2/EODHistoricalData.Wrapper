@@ -1,4 +1,5 @@
-﻿using EOD.Model.Fundamental;
+﻿#nullable disable
+using EOD.Model.Fundamental;
 using System.Collections.Generic;
 
 namespace EOD.Model.BulkFundamental

@@ -16,7 +16,7 @@ namespace EOD.APIs.Abstract
         private readonly HttpClient _httpClient;
 
 
-        public BaseAPI(string apiToken, IWebProxy proxy = null, string source = null)
+        public BaseAPI(string apiToken, IWebProxy? proxy = null, string? source = null)
         {
             _apiToken = apiToken;
 
@@ -43,7 +43,7 @@ namespace EOD.APIs.Abstract
             }
         }
 
-        public async Task<T> ExecuteQueryAsync<T>(string uri)
+        public async Task<T> ExecuteQueryAsync<T>(string uri) where T : class
         {
             if (!string.IsNullOrEmpty(_apiToken))
             {
@@ -65,7 +65,7 @@ namespace EOD.APIs.Abstract
             }
 
             string content = await response.Content.ReadAsStringAsync();
-            T result = JsonConvert.DeserializeObject<T>(content);
+            T? result = JsonConvert.DeserializeObject<T>(content);
             if (result == null) throw new NullReferenceException();
             return result;
         }
