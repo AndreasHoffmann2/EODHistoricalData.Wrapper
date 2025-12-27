@@ -13,7 +13,6 @@ using EOD.Model.Screener;
 using EOD.Model.TechnicalIndicators;
 using EOD.Model.UpcomingEarnings;
 using EOD.Model.UpcomingSplits;
-
 using EODHistoricalData.Wrapper.Model.Bulks;
 using EODHistoricalData.Wrapper.Model.TechnicalIndicators;
 using System;
@@ -422,6 +421,20 @@ namespace EOD
             return await userAPI.GetUserAsync();
         }
 
+		/// <summary>
+		/// Search API for Stocks, ETFs, Mutual Funds, and Indices
+		/// </summary>
+		/// <param name="searchString">String. REQUIRED. Could be any string with a ticker code or company name. 
+		/// Examples: ‘AAPL’, ‘Apple Inc’, ‘Apple’. You can also use ISINs for the search: US0378331005. 
+		/// There are no limitations to a minimum number of symbols in the query string</param>
+		/// <returns></returns>
+		/// <exception cref="ArgumentNullException"></exception>
+		public async Task<List<SearchResult>> GetSearchResultAsync(string searchString)
+		{
+			if (searchString == string.Empty) throw new ArgumentNullException(nameof(searchString));
+			return await searchAPI.GetQuerySearchAsync(searchString);
+		}
+
         /// <summary>
         /// Search API for Stocks, ETFs, Mutual Funds, and Indices
         /// </summary>
@@ -430,7 +443,7 @@ namespace EOD
         /// There are no limitations to a minimum number of symbols in the query string</param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
-        public async Task<List<SearchResult>> GetSearchResultAsync(string searchString)
+        public async Task<SearchExtendedResult> GetSearchExtendedResultAsync(string searchString)
         {
             if (searchString == string.Empty) throw new ArgumentNullException(nameof(searchString));
 
@@ -496,11 +509,11 @@ namespace EOD
         /// <param name="to">end search period</param>
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
-        public async Task<List<HistoricalDividend>> GetHistoricalDividendsAsync(string ticker, DateTime from, DateTime to)
+        public async Task<List<HistoricalDividend>> GetHistoricalDividendsAsync(string ticker, DateOnly? from, DateOnly? to)
         {
             CheckTicker(ticker);
 
-            return await historicalDividendsAPI.GetDataAsync(ticker, from, to);
+            return await historicalDividendsAPI.GetHistoricalDividendsAsync(ticker, from, to);
         }
 
         /// <summary>

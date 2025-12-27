@@ -14,7 +14,7 @@ namespace EOD.APIs
         public HistoricalDividendsAPI(string apiKey, System.Net.IWebProxy? proxy, string? source) : base(apiKey, proxy, source) { }
 
 
-        public async Task<List<HistoricalDividend>> GetDataAsync(string ticker, DateTime? from, DateTime? to)
+        public async Task<List<HistoricalDividend>> GetHistoricalDividendsAsync(string ticker, DateOnly? from, DateOnly? to)
         {
             object[] args = new object[]
             {

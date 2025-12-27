@@ -11,7 +11,7 @@ namespace EOD.APIs.Abstract
     /// </summary>
     internal interface IHistoricalDividendsAPI
     {
-        Task<List<HistoricalDividend>> GetDataAsync(string ticker, DateTime? from, DateTime? to);
+        Task<List<HistoricalDividend>> GetHistoricalDividendsAsync(string ticker, DateOnly? from, DateOnly? to);
 
         Task<List<HistoricalSplit>> GetHistoricalSplitsAsync(string ticker, DateTime? from, DateTime? to);
     }

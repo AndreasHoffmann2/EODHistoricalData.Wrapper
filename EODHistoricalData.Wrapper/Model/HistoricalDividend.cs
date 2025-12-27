@@ -1,5 +1,4 @@
-﻿#nullable disable
-using System;
+﻿using System;
 
 namespace EOD.Model
 {
@@ -11,34 +10,34 @@ namespace EOD.Model
         /// <summary>
         /// 
         /// </summary>
-        public DateTime? Date { get; set; }
+        public DateOnly Date { get; set; }
         /// <summary>
         /// 
         /// </summary>
-        public DateTime? DeclarationDate { get; set; }
+        public DateOnly? DeclarationDate { get; set; }
         /// <summary>
         /// 
         /// </summary>
-        public DateTime? RecordDate { get; set; }
+        public DateOnly? RecordDate { get; set; }
         /// <summary>
         /// 
         /// </summary>
-        public DateTime? PaymentDate { get; set; }
+        public DateOnly? PaymentDate { get; set; }
         /// <summary>
         /// 
         /// </summary>
-        public string Period { get; set; }
+        public string? Period { get; set; }
         /// <summary>
         /// 
         /// </summary>
-        public double? Value { get; set; }
+        public decimal Value { get; set; }
         /// <summary>
         /// 
         /// </summary>
-        public double? UnadjustedValue { get; set; }
-        /// <summary>
-        /// 
-        /// </summary>
-        public string Currency { get; set; }
+        public decimal UnadjustedValue { get; set; }
+		/// <summary>
+		/// 
+		/// </summary>
+		public string Currency { get; set; } = null!;
     }
 }

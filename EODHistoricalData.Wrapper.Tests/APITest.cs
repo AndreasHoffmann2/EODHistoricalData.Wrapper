@@ -63,7 +63,7 @@ namespace EODHistoricalData.Wrapper.NetCore.Tests
         {
             try
             {
-                var result = await _api.GetHistoricalDividendsAsync("!BCOMF3T.US", new DateTime(2020, 1, 1), new DateTime(2022, 1, 1));
+                var result = await _api.GetHistoricalDividendsAsync("!BCOMF3T.US", new DateOnly(2020, 1, 1), new DateOnly(2022, 1, 1));
                 Assert.Fail("No exception was thrown");
             }
             catch (HttpRequestExceptionExtended ex)
@@ -352,7 +352,7 @@ namespace EODHistoricalData.Wrapper.NetCore.Tests
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethod()]
         public async Task GetHistoricalDividendsAsyncTest()
         {
-            var result = await _api.GetHistoricalDividendsAsync("AAPL.US", new DateTime(2000, 1, 1), new DateTime(2021, 12, 1));
+            var result = await _api.GetHistoricalDividendsAsync("AAPL.US", new DateOnly(2000, 1, 1), new DateOnly(2021, 12, 1));
             Assert.IsNotNull(result); // (07.09.2022) ok
         }
 
